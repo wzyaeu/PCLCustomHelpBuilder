@@ -869,9 +869,9 @@ LOG_FORMAT = '[%(asctime)s %(levelname)s] - %(message)s'
 LOG_DATE_FORMAT = '%Y-%m-%d %H:%M:%S'
 
 def setup_logging():
-    shutil.rmtree('log', ignore_errors=True)
-    os.makedirs('log', exist_ok=True)
-    log_filename = f'log/log_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.log'
+    shutil.rmtree(os.path.join(BASE_PATH, 'log'), ignore_errors=True)
+    os.makedirs(os.path.join(BASE_PATH, 'log'), exist_ok=True)
+    log_filename = os.path.join(BASE_PATH, 'log', f'log_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.log')
 
     # 根 logger 配置
     logger = logging.getLogger()
